@@ -1,0 +1,106 @@
+# sonnenBatterie – dashboard (Sections layout, compact) – English version
+# For a Home Assistant whose language was English when the integration was set up.
+# (German version: lovelace-dashboard-sections.yaml)
+# How to add: Settings → Dashboards → Add dashboard → open the new dashboard →
+#   pencil (edit) → ⋮ → "Raw configuration editor" → paste this file.
+# Note: some sensors used here are disabled by default; enable them on the
+#   device page if a card shows "Entity not available".
+title: sonnenBatterie
+views:
+  - title: Overview
+    type: sections
+    max_columns: 3
+    sections:
+      # ===== At a glance =====
+      - type: grid
+        cards:
+          - { type: heading, heading: At a glance, heading_style: title }
+          - { type: tile, entity: sensor.sonnenbatterie_charge, name: Charge, grid_options: { columns: 6, rows: 1 } }
+          - { type: tile, entity: sensor.sonnenbatterie_state, name: State, grid_options: { columns: 6, rows: 1 } }
+          - { type: tile, entity: sensor.sonnenbatterie_consumption, name: Consumption, grid_options: { columns: 6, rows: 1 } }
+          - { type: tile, entity: sensor.sonnenbatterie_production, name: Production, grid_options: { columns: 6, rows: 1 } }
+          - { type: tile, entity: sensor.sonnenbatterie_grid_in_out, name: Grid, grid_options: { columns: 6, rows: 1 } }
+          - { type: tile, entity: sensor.sonnenbatterie_battery_charge_discharge, name: Battery, grid_options: { columns: 6, rows: 1 } }
+
+      # ===== Battery =====
+      - type: grid
+        cards:
+          - { type: heading, heading: Battery, heading_style: title }
+          - { type: gauge, entity: sensor.sonnenbatterie_charge, name: Charge, unit: "%", min: 0, max: 100, grid_options: { columns: 6, rows: 3 } }
+          - { type: tile, entity: sensor.sonnenbatterie_remaining_capacity, name: Remaining capacity, grid_options: { columns: 6, rows: 1 } }
+          - { type: tile, entity: sensor.sonnenbatterie_operating_mode, name: Mode, grid_options: { columns: 6, rows: 1 } }
+          - { type: tile, entity: sensor.sonnenbatterie_battery_cycles, name: Cycles, grid_options: { columns: 6, rows: 1 } }
+          - { type: tile, entity: sensor.sonnenbatterie_inverter_temperature, name: Inverter temp., grid_options: { columns: 6, rows: 1 } }
+          - { type: tile, entity: sensor.sonnenbatterie_battery_care, name: Battery care, grid_options: { columns: 6, rows: 1 } }
+          - { type: tile, entity: sensor.sonnenbatterie_state_of_health, name: Health, grid_options: { columns: 6, rows: 1 } }
+          - { type: tile, entity: binary_sensor.sonnenbatterie_system_alarm, name: Alarm, grid_options: { columns: 6, rows: 1 } }
+          - { type: tile, entity: binary_sensor.sonnenbatterie_system_warning, name: Warning, grid_options: { columns: 6, rows: 1 } }
+
+      # ===== Control =====
+      - type: grid
+        cards:
+          - { type: heading, heading: Control, heading_style: title }
+          - type: entities
+            entities:
+              - select.sonnenbatterie_operating_mode
+              - number.sonnenbatterie_force_charge
+              - number.sonnenbatterie_force_discharge
+              - number.sonnenbatterie_battery_reserve
+              - button.sonnenbatterie_reset_charge_discharge
+
+      # ===== Power (history) =====
+      - type: grid
+        cards:
+          - { type: heading, heading: Power, heading_style: title }
+          - type: history-graph
+            title: Consumption / production total
+            hours_to_show: 3
+            entities:
+              - sensor.sonnenbatterie_consumption_2_total_power
+              - sensor.sonnenbatterie_production_1_total_power
+          - type: history-graph
+            title: Grid power
+            hours_to_show: 3
+            entities:
+              - { entity: sensor.sonnenbatterie_grid_consumption, name: Grid import }
+              - { entity: sensor.sonnenbatterie_grid_feed_in, name: Feed-in }
+              - { entity: sensor.sonnenbatterie_grid_in_out, name: Grid in/out }
+          - type: history-graph
+            title: Grid frequency
+            hours_to_show: 3
+            entities:
+              - sensor.sonnenbatterie_grid_frequency
+
+      # ===== Phase details =====
+      - type: grid
+        column_span: 2
+        cards:
+          - { type: heading, heading: Phase details, heading_style: title }
+          - type: history-graph
+            title: Consumption per phase (W)
+            hours_to_show: 3
+            entities:
+              - sensor.sonnenbatterie_consumption_2_power_l1
+              - sensor.sonnenbatterie_consumption_2_power_l2
+              - sensor.sonnenbatterie_consumption_2_power_l3
+          - type: history-graph
+            title: Production per phase (W)
+            hours_to_show: 3
+            entities:
+              - sensor.sonnenbatterie_production_1_power_l1
+              - sensor.sonnenbatterie_production_1_power_l2
+              - sensor.sonnenbatterie_production_1_power_l3
+          - type: history-graph
+            title: Current per phase (A)
+            hours_to_show: 3
+            entities:
+              - sensor.sonnenbatterie_consumption_2_current_l1
+              - sensor.sonnenbatterie_consumption_2_current_l2
+              - sensor.sonnenbatterie_consumption_2_current_l3
+          - type: history-graph
+            title: Voltage per phase (V)
+            hours_to_show: 3
+            entities:
+              - sensor.sonnenbatterie_consumption_2_voltage_l1_n
+              - sensor.sonnenbatterie_consumption_2_voltage_l2_n
+              - sensor.sonnenbatterie_consumption_2_voltage_l3_n
