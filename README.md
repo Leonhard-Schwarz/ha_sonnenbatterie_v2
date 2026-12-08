@@ -90,12 +90,19 @@ bug reports.
 
 ## Example dashboard
 
-A ready-to-use Lovelace dashboard (Sections layout) is included as
-`lovelace-dashboard-sections.yaml` (plus a `-full` variant with every entity).
+Ready-to-use Lovelace dashboards (Sections layout), each in a compact and a
+`-full` variant with every entity:
+
+| Language | Compact | Full |
+| --- | --- | --- |
+| English | [`lovelace-dashboard-sections-en.yaml`](lovelace-dashboard-sections-en.yaml) | [`lovelace-dashboard-sections-full-en.yaml`](lovelace-dashboard-sections-full-en.yaml) |
+| German | [`lovelace-dashboard-sections.yaml`](lovelace-dashboard-sections.yaml) | [`lovelace-dashboard-sections-full.yaml`](lovelace-dashboard-sections-full.yaml) |
+
 Entity IDs are built from the device name and the entity name, so they depend on
-the language Home Assistant used when the entities were created: the dashboards
-use the German IDs (e.g. `sensor.sonnenbatterie_verbrauch`); with English they
-are e.g. `sensor.sonnenbatterie_consumption`.
+the language Home Assistant used when the entities were created
+(e.g. `sensor.sonnenbatterie_consumption` in English, `sensor.sonnenbatterie_verbrauch`
+in German). Pick the file that matches. To add one: Settings → Dashboards → Add
+dashboard → open it → edit (pencil) → ⋮ → *Raw configuration editor* → paste.
 
 ## Status
 
